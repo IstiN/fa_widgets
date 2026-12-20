@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-21T21:05:25.641820Z",
+  "generatedAt": "2026-12-20T12:51:34.725573Z",
   "sourceRepo": "https://github.com/IstiN/fa_widgets",
   "widgets": [
     {
       "id": "2048",
       "name": "2048 Мини 🎲",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Классическая головоломка 2048 с дизайном в теме Fa",
       "author": "IstiN",
       "permissions": {
@@ -16,17 +16,17 @@
       "minRuntime": "0.4.79",
       "source": {
         "repo": "IstiN/fa-widget-2048",
-        "commit": "456f2a9eab1fd18d435ec2f85ba5f0c5abd17b9e"
+        "commit": "a814b4b2e0c4b26d1adba1d04da88208ad39b79d"
       },
       "icon": "icon.svg",
       "zip": {
-        "file": "2048-1.0.0.zip",
-        "sha256": "5f4626fb5e3e2ebb7a4b77e82c0f84700a080d9f82a95b571ad15dfbfb87960d",
-        "sizeBytes": 4596
+        "file": "2048-1.0.1.zip",
+        "sha256": "c54b878425289ebd554390852509466f295ec63c01cadc6908f808b6c157e8e0",
+        "sizeBytes": 5113
       },
       "preview": {
-        "manifest": "https://raw.githubusercontent.com/IstiN/fa-widget-2048/456f2a9eab1fd18d435ec2f85ba5f0c5abd17b9e/manifest.json",
-        "js": "https://raw.githubusercontent.com/IstiN/fa-widget-2048/456f2a9eab1fd18d435ec2f85ba5f0c5abd17b9e/widget.js"
+        "manifest": "https://raw.githubusercontent.com/IstiN/fa-widget-2048/a814b4b2e0c4b26d1adba1d04da88208ad39b79d/manifest.json",
+        "js": "https://raw.githubusercontent.com/IstiN/fa-widget-2048/a814b4b2e0c4b26d1adba1d04da88208ad39b79d/widget.js"
       }
     },
     {
