@@ -1,8 +1,8 @@
 {
   "id": "homekit",
   "name": "HomeKit Demo",
-  "description": "HomeKit control: lights, switches, thermostats — and window coverings (curtains/blinds) with Open/50%/Close",
-  "version": "1.1.2",
+  "description": "HomeKit control via jsr.fa.home: lights (brightness slider, color/color-temperature presets), switches and outlets (one control per service, so two-gang wall switches work), thermostats, window coverings (Open/50%/Close) and Apple TV power + input source selection. Honest demo panel when the bridge is unavailable.",
+  "version": "1.2.0",
   "platforms": [
     "ios"
   ],
@@ -11,27 +11,71 @@
   "network": false,
   "homekit": true,
   "cli": {
-    "summary": "HomeKit home control: real rooms/accessories via jsr.fa.home, honest demo panel when the bridge is unavailable",
+    "summary": "HomeKit home control: real rooms/accessories via jsr.fa.home, one endpoint per HomeKit service (multi-gang switches, curtains, Apple TV, color lights), honest demo panel when the bridge is unavailable",
+    "writeArgs": {
+      "comment": "Every service-level write goes through jsr.fa.home.write({id, type, value, name?, room?}) plus a forward-compatible service selector: serviceIndex (integer index into accessory.services as listed), serviceName (exact HomeKit service name), serviceType (exact HomeKit service type UUID). The current host ignores serviceIndex/serviceName/serviceType; the upcoming host card uses them to address the second service of a multi-service accessory. Calls stay harmless on the old host.",
+      "serviceSelector": [
+        "serviceIndex",
+        "serviceName",
+        "serviceType"
+      ]
+    },
     "events": [
       {
         "id": "retry",
         "description": "Re-query jsr.fa.home.list (retry or refresh)"
       },
       {
-        "id": "power_<id>",
-        "description": "Toggle a real accessory on/off"
+        "id": "pwr_<accessoryIndex>_<serviceIndex>",
+        "description": "Toggle PowerState of one endpoint (one HomeKit service); a two-gang switch has one of these per Switch service"
       },
       {
-        "id": "brightup_<id> / brightdown_<id>",
-        "description": "Step a real light's brightness by 10"
+        "id": "brt_<accessoryIndex>_<serviceIndex>",
+        "description": "Brightness slider change on a light endpoint — payload {value: 0..100}"
       },
       {
-        "id": "tempup_<id> / tempdown_<id>",
-        "description": "Step a real thermostat by 0.5°C"
+        "id": "col_<accessoryIndex>_<serviceIndex>_<presetIndex>",
+        "description": "Write a Hue+Saturation color preset (0 Warm, 1 Daylight, 2 Cool, 3 Blue, 4 Violet, 5 Red)"
+      },
+      {
+        "id": "ctp_<accessoryIndex>_<serviceIndex>_<presetIndex>",
+        "description": "Write a ColorTemperature preset in mireds (0 Warm 450, 1 Neutral 300, 2 Cool 160)"
+      },
+      {
+        "id": "cov_<accessoryIndex>_<serviceIndex>_<position>",
+        "description": "Write TargetPosition of a window covering (0 closed … 100 open)"
+      },
+      {
+        "id": "tvs_<accessoryIndex>_<serviceIndex>_<inputServiceIndex>",
+        "description": "Select a Television input source (writes ActiveIdentifier with the InputSource identifier)"
+      },
+      {
+        "id": "tstep_<accessoryIndex>_<serviceIndex>_<up|dn>",
+        "description": "Step a thermostat's TargetTemperature by 0.5°C"
+      },
+      {
+        "id": "power_<accessory-id>",
+        "description": "Legacy: toggle the first power-capable endpoint of an accessory (uses jsr.fa.home.setPower when the payload has no service details)"
+      },
+      {
+        "id": "curtain_<accessory-id>_<position>",
+        "description": "Legacy: write TargetPosition of the accessory's window covering"
+      },
+      {
+        "id": "brightup_<accessory-id> / brightdown_<accessory-id>",
+        "description": "Legacy: step a light's brightness by 10"
+      },
+      {
+        "id": "tempup_<accessory-id> / tempdown_<accessory-id>",
+        "description": "Legacy: step a thermostat by 0.5°C"
       },
       {
         "id": "toggle_<id>",
         "description": "Toggle a demo light or the lock (fallback panel)"
+      },
+      {
+        "id": "democurtain_<id>_<position>",
+        "description": "Move the demo curtain (fallback panel)"
       },
       {
         "id": "temp_up / temp_down",
@@ -39,11 +83,13 @@
       }
     ],
     "read": {
-      "state": "yoloit app:state homekit — bridgeAvailable, accessories, devices",
+      "state": "yoloit app:state homekit — bridgeAvailable, accessories[].endpoints[] (kind, label, serviceIndex, serviceName, serviceType, state, on, brightness, hue, saturation, colorTemp, position, inputs[]), devices",
       "snapshot": "yoloit app:snapshot homekit — full render JSON tree"
     },
     "examples": [
       "yoloit app:run homekit",
+      "yoloit app:execute homekit pwr_0_2",
+      "yoloit app:execute homekit cov_1_0_100",
       "yoloit app:execute homekit power_<accessory-id>",
       "yoloit app:state homekit"
     ]
