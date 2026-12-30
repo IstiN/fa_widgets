@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T12:51:34.725573Z",
+  "generatedAt": "2026-12-30T16:11:19.355146Z",
   "sourceRepo": "https://github.com/IstiN/fa_widgets",
   "widgets": [
     {
@@ -413,8 +413,8 @@
     {
       "id": "homekit",
       "name": "HomeKit Demo",
-      "version": "1.1.2",
-      "description": "HomeKit control: lights, switches, thermostats — and window coverings (curtains/blinds) with Open/50%/Close",
+      "version": "1.2.0",
+      "description": "HomeKit control via jsr.fa.home: lights (brightness slider, color/color-temperature presets), switches and outlets (one control per service, so two-gang wall switches work), thermostats, window coverings (Open/50%/Close) and Apple TV power + input source selection. Honest demo panel when the bridge is unavailable.",
       "author": "Fa",
       "tags": [
         "smart-home"
@@ -429,9 +429,9 @@
       "minRuntime": "0.4.79",
       "icon": "icon.svg",
       "zip": {
-        "file": "homekit-1.1.2.zip",
-        "sha256": "c048f1aa454065c2285b5d1cc9d5ccd3b456736aa4d12ba0580b59b35e9c3eb4",
-        "sizeBytes": 9769
+        "file": "homekit-1.2.0.zip",
+        "sha256": "e630da9b85ac600972deea0222d8eca996213ad4e576470da35bba9e97ce91bb",
+        "sizeBytes": 19249
       },
       "preview": {
         "manifest": "https://raw.githubusercontent.com/IstiN/fa_widgets/main/widgets/homekit/manifest.json",
